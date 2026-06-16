@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bricolage Grotesque", sans-serif;
+  --font-logo: "Playfair Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-orange-brand: #FF5500;
+  --color-orange-brand-light: #FF661A;
+
+  --color-bg: #FDFBFA;
+  --color-bg-alt: #F7F3F0;
+  --color-bg-dark: #EFE9E4;
+  --color-dark: #0F0503;
+  --color-dark-alt: #1A0C09;
+  --color-dark-deep: #24110D;
+  --color-gold: #C8A444;
+  --color-gold-light: #D9B65D;
+  --color-burgundy: #561409;
+  --color-burgundy-light: #8A2010;
+  --color-ink: #1C0F0B;
+  --color-dim: #6B5D54;
+  --color-muted: #8A7B70;
+  --color-rule: #DED6CD;
+
+  --animate-drift1: drift1 16s ease-in-out infinite;
+  --animate-drift2: drift2 20s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-3%, 5%); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(4%, -4%); }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%) skewX(-15deg); }
+    to { transform: translateX(250%) skewX(-15deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased overflow-x-hidden leading-relaxed;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-ink;
+  }
+  
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .02;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-burgundy);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-burgundy-light);
+  }
+}
+
+@layer utilities {
+  .snap-ease {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
